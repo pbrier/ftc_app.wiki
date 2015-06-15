@@ -16,3 +16,4 @@ The communication is performed using UDP datagram packets on the local network, 
 The *RobotController* App sends raw ethernet frames, with a length of ~60 or ~150 bytes. The frequency depends. If a driver station is connected ~30 packets/sec are sent, if no driver station is present ~1 packet/sec is sent.
 According to the log files, the SW engineers named the protocol "RoboCol". It contains the telemetry data and robot commands.
 
+The content of the raw Ethernet frames looks rubbish. It may be garbled or encoded using some scheme. The first 4 bytes are allways 0x00.
