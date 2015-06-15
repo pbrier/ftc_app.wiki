@@ -7,7 +7,10 @@ http://www.it.uc3m.es/pablo/papers/pdf/2012_camps_commag_wifidirect.pdf
 
 In the FTC case, the RobotController app establishes itself as the *Group Owner* (GO) and the Driver station as a client. The Group owner basically a (WPS protected) wireless access point, and the clients connect to that access point. 
 
-The communication is performed using UDP datagram packets on the local network.
+The communication is performed using UDP datagram packets on the local network, where the Driver station announces its presence with 50 byte UDP Packets, sent to the x.x.x.255 broadcast address and UDP destination port 20012. The content is:
 
-According to the log files, the SW engineers named the protocol "RoboCol"
+` iQSin'INDI:join|a8-06-00-c9-5c-35|Tablet`
+
+The RobotController sends raw ethernet frames, with a length of ~60 or ~150 bytes. The frequency depends. If a driver station is connected ~30 packets/sec are sent, if no driver station is present ~1 packet/sec is sent.
+According to the log files, the SW engineers named the protocol "RoboCol". It contains the telemetry data and robot commands.
 
