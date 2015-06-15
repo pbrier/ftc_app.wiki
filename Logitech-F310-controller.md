@@ -1,4 +1,4 @@
-# Logitech F310 controller - (PN 840-0000058)
+The (standard?) FTC Logitech F310 controller (PN 840-0000058) is not identified by all mobyle phones.
 
 1. When the switch is in "D" mode: it is recognizes as a generic HID device in linux with PID=0xC216:
 
@@ -11,3 +11,21 @@
  `# lsusb`
 
  `046d:c21d Logitech, Inc. F310 Gamepad [XInput Mode]`
+
+The *FTCDriverStation* app seems to require a kernel mode driver `xpad.ko` that is not installed on all phones. For example, Cyanogenmod 11 for the samsung S3 does not seem to have this enabled by default.
+
+ `# lsmod | grep xpad`
+
+Should show a response somewhat identical to this:
+
+ `xpad 10603 0 - Live 0x00000000`
+
+If no line is shown, a driver is not present on your Android system and it will most likely not work.
+
+The options that can be selected in the DriverStation application settings are:
+
+1. *Logitech F310 Gamepad* (confirmed to work with Android x86 Lolipop, with controller switch in "X" position and xpad.ko driver installed).
+
+2. *Microsoft XBox 360 gamepad* (Also seems to work with controller in "X" position, but the left and right trigger do not function)
+
+3. *Standard Android Gamepad* (unknown)
