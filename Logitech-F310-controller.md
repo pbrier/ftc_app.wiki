@@ -29,3 +29,7 @@ The options that can be selected in the DriverStation application settings are:
 2. *Microsoft XBox 360 gamepad* (Also seems to work with controller in "X" position, but the left and right trigger do not function)
 
 3. *Standard Android Gamepad* (unknown)
+
+# Enabling gamepad support for your unsupported device
+
+There seem to be ways to make your device work with unsupported hardware using a software option. Root access to the device might be required. *USB/BT Joystick Center* claims to do such a thing. But I have not yet found a reputable source to download the APK
