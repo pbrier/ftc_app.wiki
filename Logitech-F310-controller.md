@@ -1,4 +1,4 @@
-The (standard?) FTC Logitech F310 controller (PN 840-0000058) is not identified by all mobyle phones.
+The (standard?) FTC Logitech F310 controller (PN 840-0000058) is not identified by all mobile phones.
 
 1. When the switch is in "D" mode: it is recognizes as a generic HID device in linux with VID=0x046d and PID=0xC216:
 
@@ -32,4 +32,13 @@ The options that can be selected in the DriverStation application settings are:
 
 # Enabling gamepad support for your unsupported device
 
-There seem to be ways to make your device work with unsupported hardware using a software option. Root access to the device might be required. *USB/BT Joystick Center* claims to do such a thing. But I have not yet found a reputable source to download the APK
+There seem to be ways to make your device work with unsupported hardware using a software option. Root access to the device might be required. *USB/BT Joystick Center* claims to do such a thing. But I have not yet found a reputable source to download the APK. 
+
+Update: Tincore keymapper also is able to connect to unsupported USB game controllers. See 
+https://play.google.com/store/apps/details?id=com.tincore.and.keymapper&hl=nl
+I have tested it and was able to read the Logitech F310 USB data. It did however not actually support the device. Further investigation required
+
+# Possible solution
+
+The Driver Station app could directly attach to the USB device and read and interpret the data.
+
