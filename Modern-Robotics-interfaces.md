@@ -7,7 +7,11 @@ They seem to be based on the "old" I2C connected HiTecnic devices. Instead of I2
 2. Serial Link (a FTDI USB-->SERIAL uart chip is used)
 3. Register based access to servo and motor functions
 
-They do claim to have galvanically isolated the USB and driver side of the device. This is most likely done on the Serial RX and TX lines.
+They do claim to have galvanically isolated the USB and driver side of the device. This is most likely done on the Serial *RX* and *TX* lines.
+
+The power module includes a HUB Hub, but also has a microcontroller and FTDI chip inside. This is used to measure the DC voltage.
+
+The legacy controller is configured to drive up to 6 legacy I2C and sensor devices.
 
 # USB ID
 
