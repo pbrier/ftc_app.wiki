@@ -11,7 +11,7 @@ stop adbd
 start adbd
 ```
 
-Wow het the IP address from your android device:
+Now het the IP address from your android device:
 
 ```
 netcfg
@@ -22,3 +22,15 @@ And use it on your PC to connect with the following command (assuming the IP was
 ```
  ./adb connect 192.168.2.20:5555
 ```
+
+# Note: problems starting Android Studio
+
+I have found android studio ***to Hang*** on startup (completely unresponsive to mouse and keyboard) when the connected device is no longer available.
+
+Issue an
+
+```
+adb disconnect
+```
+
+to get going again 
