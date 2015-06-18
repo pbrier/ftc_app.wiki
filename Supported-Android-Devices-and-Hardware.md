@@ -1,4 +1,4 @@
-In order to use an android device for the FTC robot competition it needs to meet certain specifications. Unfortunately it is not always clear from the available documentation is a certain device is suitable. Here are some pointers.
+In order to use an android device for the FTC robot competition it needs to meet certain specifications. Unfortunately it is not always clear from the available documentation if your device is suitable to use as DriverStation or RobotController. Here are some pointers.
 
 # Android
 Minimum version is KitKit (Android 4.4.1, SDK API level 16). But depending on the device and exact version there may be incompatilities.
