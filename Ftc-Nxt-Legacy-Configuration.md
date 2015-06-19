@@ -1,11 +1,15 @@
-This configuration is designed to allow an existing FTC team to work with the new Android system with a minimal investment. What is required:
+This configuration is designed to allow an existing FTC team to work with the new Android system with a minimal investment. 
+
+![FtcNxtLegacyConfiguration](https://github.com/pbrier/ftc_app/blob/private-pbrier/doc/FtcNxtLegacyConfiguration/FtcNxtLegacyOption.png)
+
+What is required:
 
 1. Existing FTC kit with Lego Mindstorm NXT and Tetrix (Hitechnic) motor and servo controllers and XBOX or Logitech F310 joysticks
 2. An Android device as RobotController
 3. An Android device as Driver Station
 4. 2 USB OTG cables, 1 USB HUB
 
-We have found compatible Android devices available brand-new in store for around 50 Euros (Archos 70c Cobalt tablet) and you might find secondhand devices for less. The USB OTG cables are available starting at around 5 Euro and a USB2.0 hub is approximately 10 Euros. The complete investment is limited to 100 to 150 Euro, and all parts are readily available.
+We have found compatible Android devices available brand-new in store for around 50 Euros (Archos 70c Cobalt tablet) and you might find secondhand devices for less. The USB OTG cables are available starting at around 5 Euro and a USB2.0 hub is approximately 10 Euros. The complete investment is limited to around 100 Euro, and all parts are readily available.
 
 *Note:* This configuration is a proof of concept. It is not known if such a configuration is allowed by FTC rules in the new season. It should at least be able to provide you with a functional robot.
 
