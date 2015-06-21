@@ -1,5 +1,5 @@
 The (standard?) FTC Logitech F310 controller (PN 840-0000058) is not identified by all mobile phones.
-Although the application will install on phones running an Android version prior to 4.4.4 (KitKat) it will not work correctly.
+Although the application will install on phones running an Android version prior to 4.4.1 (KitKat) it will not work correctly.
 
 See also [The FTC Techonolgy Forum discussion on this topic] (http://ftcforum.usfirst.org/showthread.php?4258-Logitech-Controller-Not-Getting-Picked-Up)
 
