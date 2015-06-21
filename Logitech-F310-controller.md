@@ -1,4 +1,7 @@
 The (standard?) FTC Logitech F310 controller (PN 840-0000058) is not identified by all mobile phones.
+Although the application will install on phones running an Android version prior to 4.4.4 (KitKat) it will not work correctly.
+
+See also [The FTC Techonolgy Forum discussion on this topic] (http://ftcforum.usfirst.org/showthread.php?4258-Logitech-Controller-Not-Getting-Picked-Up)
 
 1. When the switch is in "D" mode: it is recognizes as a generic HID device in linux with VID=0x046d and PID=0xC216:
 
@@ -12,15 +15,11 @@ The (standard?) FTC Logitech F310 controller (PN 840-0000058) is not identified 
 
  `046d:c21d Logitech, Inc. F310 Gamepad [XInput Mode]`
 
-The *FTCDriverStation* app seems to require a kernel mode driver `xpad.ko` that is not installed on all phones. For example, Cyanogenmod 11 for the samsung S3 does not seem to have this enabled by default.
-
  `# lsmod | grep xpad`
 
 Should show a response somewhat identical to this:
 
  `xpad 10603 0 - Live 0x00000000`
-
-If no line is shown, a driver is not present on your Android system and it will most likely not work.
 
 The options that can be selected in the DriverStation application settings are:
 
@@ -40,5 +39,5 @@ I have tested it and was able to read the Logitech F310 USB data. It did however
 
 # Possible solution
 
-The Driver Station app could directly attach to the USB device and read and interpret the data.
+The driverstation app could be made compatible with Android version prior to KitKat
 
