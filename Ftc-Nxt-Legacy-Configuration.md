@@ -1,4 +1,4 @@
-This configuration is designed to allow an existing FTC team to work with the new Android system with a minimal investment. 
+This configuration is designed to allow an existing FTC team to work with the new Android system with a minimal investment. A YouTube demo is found [here](http://youtu.be/1z7w8j9Q9pA)
 
 ![FtcNxtLegacyConfiguration](https://github.com/pbrier/ftc_app/blob/private-pbrier/doc/FtcNxtLegacyConfiguration/FtcNxtLegacyOption.png)
 
