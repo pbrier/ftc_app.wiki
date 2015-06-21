@@ -65,7 +65,9 @@ public class ReadWriteRunnable implements SyncdDevice, Runnable {
     public byte read(int address) { return this.readWriteRunnable.read(address); }
 ```
 
-The `FT_Device` (The FTDI Devicedriver) is the final destination of the read/write calls. 
+The ```ReadWriteRunnable`` implements a synchronous communication loop. It buffers all the reads/writes (local copies of the registers are returned on `read`, and `write` stores data in the local copy). In the continuous communication loop this local copy is written and read back via the `FT_Device`.
+
+The `FT_Device` (The FTDI Devicedriver) is the final destination of the read/write data. 
 
 **ModernRoboticsUsbDevice protocol**
 
@@ -73,9 +75,34 @@ All these devices are implemented in a same fashion as the original Hitechnic co
 
 **Protocol**
 
-1. Read a register
+In the source we find:
+```     
+protected final byte[] writeCmd = new byte[]{(byte)85, (byte)-86, (byte)0, (byte)0, (byte)0};
+protected final byte[] readCmd = new byte[]{(byte)85, (byte)-86, (byte)-128, (byte)0, (byte)0}; 
+protected final byte[] respHeader = new byte[5];
+```
 
-2. Write a register
+In the constructor the length of the register map for this device is defined:
+
+```
+  this.buffer = new byte[length];
+  this.writeCmd[4] = (byte)this.buffer.length;
+  this.readCmd[4] = (byte)this.buffer.length;
+```
+
+
+***Read a register***
+
+1.Send the ReadCmd bytes (5 bytes)
+
+2. Receive the respHeader (5 bytes), with a maximum timeout of 100msec
+
+3. Check the respHeader for validity
+
+4. Read `length` bytes from the device
+
+
+***Write a register***
 
 **Register map**
 
