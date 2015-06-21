@@ -93,23 +93,34 @@ In the constructor the length of the register map for this device is defined:
 
 ***Read a register***
 
-1.Send the ReadCmd bytes (5 bytes)
+1. Send the `ReadCmd` bytes (5 bytes)
 
-2. Receive the respHeader (5 bytes), with a maximum timeout of 100msec
+2. Receive the `respHeader` (5 bytes), with a maximum timeout of 100msec
 
-3. Check the respHeader for validity
+3. Check the `respHeader` for validity
 
-4. Read `length` bytes from the device
+4. Read buffer (`length` bytes) from the device
 
 
 ***Write a register***
 
+1. Send the `WriteCmd` bytes (5 bytes) 
+
+2. Send the buffer (`Length` bytes)
+
+3. Receive the `respHeader` (5 bytes), with a maximum timeout of 100msec
+
+4. Check the `respHeader` for validity
+
+
 **Register map**
 
-From the classes we can reconstruct the memory map of the devices.
+From the classes we can reconstruct the memory map of the devices. Each device has up to 255 byte registers.
 
-For the USB legacy controller we have the following registermap
 
+**USBLegacyController**
+
+For the USB legacy controller we find the following registermap:
 
 ```
 ADDRESS_BUFFER_STATUS = 3
@@ -132,6 +143,7 @@ OFFSET_I2C_PORT_MEMORY_LENGTH = 3
 OFFSET_I2C_PORT_MEMORY_BUFFER = 4
 OFFSET_I2C_PORT_FLAG = 31
 ```
+
 We can see from this map that 32 bytes are reserved per I2C output port. Within these 32 bytes we have 6 fixed registers at different offsets: The `MODE`, `I2C_ADDRESS`, `MEMORY_ADDRESS`, `LENGTH` and `FLAG` registers. The remainder of the buffer (starting at offset 4, upto offset 30) is reserved for the read/write data of the I2C transaction.
 
 
