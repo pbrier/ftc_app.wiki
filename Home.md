@@ -5,4 +5,6 @@ The main goal of this repository is to experiment with the FTC SDK and provide a
 
 In addition some technical details, background info and experiences will be documented here to aid the teams.
 
+At the right there is a list of random topics with information. Also have a look at the [FTC technology forum](http://ftcforum.usfirst.org/forumdisplay.php?156-FTC-Technology) for more information.
+
  
