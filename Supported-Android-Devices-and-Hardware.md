@@ -9,7 +9,7 @@ Looking at [this](https://developer.android.com/about/dashboards/index.html) lin
 
 # WifiDirect
 
-This is required for both the robotController and DriverStation. Most modern phones and tablets seem to support this. Unfortunately we have not yet got it working on Android-x86. If it is supported on Android for RaspberryPi still needs to be investigated. That would also depend on the Wifi stick used. To be investigated.
+This is required for both the robotController and DriverStation. Most modern phones and tablets seem to support this. Unfortunately we have not yet got it working on Android-x86. If it is supported on Android for RaspberryPi still needs to be investigated. That could also depend on the Wifi stick used.
 
 # USB OTG
 
