@@ -59,10 +59,10 @@ And in the ``ReadWriteRunnable`` the actual reading/writing is done synchronousl
 
 ```
 public class ReadWriteRunnable implements SyncdDevice, Runnable {
-    public ReadWriteRunnable(SerialNumber serialNumber, FT_Device device, int length,
-                             ReadWriteRunnable.Callback callback) { }
-    public void write(int address, byte data) { this.readWriteRunnable.write(address, data); }
-    public byte read(int address) { return this.readWriteRunnable.read(address); }
+  public ReadWriteRunnable(SerialNumber serialNumber, FT_Device device, int length,
+                           ReadWriteRunnable.Callback callback) { }
+  public void write(int address, byte data) { this.readWriteRunnable.write(address, data); }
+  public byte read(int address) { return this.readWriteRunnable.read(address); }
 ```
 
 The ```ReadWriteRunnable`` implements a synchronous communication loop. It buffers all the reads/writes (local copies of the registers are returned on `read`, and `write` stores data in the local copy). In the continuous communication loop this local copy is written and read back via the `FT_Device`.
@@ -85,10 +85,32 @@ protected final byte[] respHeader = new byte[5];
 In the constructor the length of the register map for this device is defined:
 
 ```
-  this.buffer = new byte[length];
-  this.writeCmd[4] = (byte)this.buffer.length;
-  this.readCmd[4] = (byte)this.buffer.length;
+this.buffer = new byte[length];
+this.writeCmd[4] = (byte)this.buffer.length;
+this.readCmd[4] = (byte)this.buffer.length;
 ```
+
+So the meaning of the command fields are:
+
+CMD Index | value | meaning
+----------|-------|--------
+0 | 85 | sync byte
+1 | -86 | sync byte
+2 | 0 or -128 | command (0=write, -128=read)
+3 | 0 | extended command?
+4 | n | Length of the following data write or read
+5..5+n | data | The data to write (only present in write command)
+
+The meaning of the response fields are:
+
+RESP Index | value | meaning
+----------|-------|--------
+0 | 51 | sync byte
+1 | -52 | sync byte
+2 | ? |
+3 | ? |
+4 | n | Length of data that follows
+5..5+n | data | length should be equal to the requested length
 
 
 ***Read a register***
@@ -101,6 +123,26 @@ In the constructor the length of the register map for this device is defined:
 
 4. Read buffer (`length` bytes) from the device
 
+The `respHeader` validity check is defined as follows:
+
+```
+public static boolean checkReadHeaderForSuccess(byte[] header, int expectedSize) {
+        if(header.length < 5) {
+            RobotLog.w("header length is too short");
+            return false;
+        } else if(header[0] == 51 && header[1] == -52) {
+            if(TypeConversion.unsignedByteToInt(header[4]) != expectedSize) {
+                RobotLog.w("header reported unexpected packet size");
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            RobotLog.w("header sync bytes are incorrect");
+            return false;
+        }
+    }
+```
 
 ***Write a register***
 
