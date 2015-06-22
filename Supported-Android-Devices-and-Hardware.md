@@ -1,10 +1,11 @@
 In order to use an android device for the FTC robot competition it needs to meet certain specifications. Unfortunately it is not always clear from the available documentation if your device is suitable to use as DriverStation or RobotController. Here are some pointers.
 
 # Android
-Minimum version is KitKit (Android 4.4.1, SDK API level 16). But depending on the device and exact version there may be incompatilities.
+Minimum version is KitKit (Android 4.4.1, SDK API level 16). But depending on the device and exact version there may be incompatibilities.
 
 Andoid *Root access* is not required, but certain features (like changing the Wifi-Direct channel) might depend on it and do not work if you do not have root access to your phone.
 
+Looking at [this](https://developer.android.com/about/dashboards/index.html) link you will see what versions of Android are commonly used at at the moment. It seems the (declining) "Jellybean" and (rising) "KitKat" share is more or less equal at the moment, and "Lolipop" is starting to gain momentum.  
 
 # WifiDirect
 
@@ -22,9 +23,8 @@ The DriverStation Application needs one or two game controllers. The Application
 2. Microsoft Xbox 360
 3. Generic Android Gamepad
 
-The selection only changes the key-mapping of the controller. You android device needs to have the correct drivers on board to actually talk to the game-controllers. It is difficult to see if it actually does. Pleas google to see if anyone has used your specific device with a Xbox-360 or Logitech controller.
+The USB support for the 1st 2 gamepads is included in the DriverStation Application. However, it needs USB OTG support and an appropriate android version to work. It seems there are some issues with certain devices and older android versions.
 
-Technically: it needs the correct kernel driver and Keymap file (for example the `xpad.ko` driver) on board.
 
   
 
