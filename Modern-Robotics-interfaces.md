@@ -22,7 +22,7 @@ USB device ID [According to Android manifest XML in the FTC Robot Application](h
 
 ```VID=0x0403 (FTDI), PID=0x6001 (FT232BL)```
 
-The devices are uniquely identified by their FTDI serial number. The type of the device is identified by reading the first 3 register bytes from the the device (see **read a register** further on) and then comparing them with these values:
+The devices are uniquely identified by their FTDI serial number. The type of the device is identified by reading the first 3 register bytes from the the device (see **read a register** further on) by sending the 5 byte read command reading the 5 byte response, followed by the 3 byte of data. This data is compared with these values:
 
 ```
 int MFG_CODE_MODERN_ROBOTICS = 77;
@@ -115,7 +115,7 @@ CMD Index | value | meaning
 0 | 85 | sync byte
 1 | -86 | sync byte
 2 | 0 or -128 | command (0=write, -128=read)
-3 | 0 | extended command?
+3 | 0 | register address to read/write?
 4 | n | Length of the following data write or read
 5..5+n | data | The data to write (only present in write command)
 
@@ -125,8 +125,8 @@ RESP Index | value | meaning
 ----------|-------|--------
 0 | 51 | sync byte
 1 | -52 | sync byte
-2 | ? |
-3 | ? |
+2 | ? | ?
+3 | ? | register that was read/written?
 4 | n | Length of data that follows
 5..5+n | data | length should be equal to the requested length
 
