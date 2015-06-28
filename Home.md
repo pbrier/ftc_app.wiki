@@ -7,4 +7,8 @@ In addition some technical details, background info and experiences will be docu
 
 At the right there is a list of random topics with information. Also have a look at the [FTC technology forum](http://ftcforum.usfirst.org/forumdisplay.php?156-FTC-Technology) for more information.
 
+Have a look at the list of all pages to the right. Some of the topics are:
+
+1. [Ftc Nxt Legacy Configuration](https://github.com/pbrier/ftc_app/wiki/Ftc-Nxt-Legacy-Configuration)
+2. [Tested android devices](https://github.com/pbrier/ftc_app/wiki/Tested-Devices)
  
