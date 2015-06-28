@@ -11,4 +11,5 @@ Have a look at the list of all pages to the right. Some of the topics are:
 
 1. [Ftc Nxt Legacy Configuration](https://github.com/pbrier/ftc_app/wiki/Ftc-Nxt-Legacy-Configuration)
 2. [Tested android devices](https://github.com/pbrier/ftc_app/wiki/Tested-Devices)
+3. [Other people working with or on the FTC Application](https://github.com/pbrier/ftc_app/wiki/Other-people-working-with-on-the-FTC-application)
  
