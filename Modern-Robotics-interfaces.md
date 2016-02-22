@@ -172,6 +172,14 @@ public static boolean checkReadHeaderForSuccess(byte[] header, int expectedSize)
 
 4. Check the `respHeader` for validity
 
+**Get version number**
+
+```
+Send:     55 AA C0 83
+Response: 33 CC C0 83 45 53 EA 
+```
+
+This should indicate ``Version 1.5``
 
 **Register map**
 
